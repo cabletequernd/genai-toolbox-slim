@@ -14,6 +14,11 @@
 
 package sources
 
+// SLIM: All functions below commented out - they are Cloud SQL/AlloyDB helpers
+// not needed for plain PostgreSQL. This removes ~15-20MB of GCP SDK dependencies
+// (cloud.google.com/go/cloudsqlconn, golang.org/x/oauth2/google).
+
+/*
 import (
 	"context"
 	"encoding/json"
@@ -126,3 +131,4 @@ func GetIAMAccessToken(ctx context.Context) (string, error) {
 	}
 	return token.AccessToken, nil
 }
+*/

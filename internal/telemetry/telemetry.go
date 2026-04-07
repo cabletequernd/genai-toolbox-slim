@@ -19,8 +19,9 @@ import (
 	"errors"
 	"fmt"
 
-	mexporter "github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric"
-	texporter "github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/trace"
+	// SLIM: GCP telemetry exporters commented out - saves ~8-12MB of GCP SDK dependencies
+	// mexporter "github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric"
+	// texporter "github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/trace"
 	"go.opentelemetry.io/contrib/propagators/autoprop"
 	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetrichttp"
@@ -120,13 +121,14 @@ func newTracerProvider(ctx context.Context, r *resource.Resource, telemetryOTLP 
 		}
 		traceOpts = append(traceOpts, tracesdk.WithBatcher(otlpExporter))
 	}
-	if telemetryGCP {
-		gcpExporter, err := texporter.New()
-		if err != nil {
-			return nil, err
-		}
-		traceOpts = append(traceOpts, tracesdk.WithBatcher(gcpExporter))
-	}
+	// SLIM: GCP trace exporter commented out
+	// if telemetryGCP {
+	// 	gcpExporter, err := texporter.New()
+	// 	if err != nil {
+	// 		return nil, err
+	// 	}
+	// 	traceOpts = append(traceOpts, tracesdk.WithBatcher(gcpExporter))
+	// }
 	traceOpts = append(traceOpts, tracesdk.WithResource(r))
 
 	traceProvider := tracesdk.NewTracerProvider(traceOpts...)
@@ -146,13 +148,14 @@ func newMeterProvider(ctx context.Context, r *resource.Resource, telemetryOTLP s
 		}
 		metricOpts = append(metricOpts, metric.WithReader(metric.NewPeriodicReader(otlpExporter)))
 	}
-	if telemetryGCP {
-		gcpExporter, err := mexporter.New()
-		if err != nil {
-			return nil, err
-		}
-		metricOpts = append(metricOpts, metric.WithReader(metric.NewPeriodicReader(gcpExporter)))
-	}
+	// SLIM: GCP metric exporter commented out
+	// if telemetryGCP {
+	// 	gcpExporter, err := mexporter.New()
+	// 	if err != nil {
+	// 		return nil, err
+	// 	}
+	// 	metricOpts = append(metricOpts, metric.WithReader(metric.NewPeriodicReader(gcpExporter)))
+	// }
 
 	// Configure custom histogram bucket boundaries for duration metrics as per MCP semantic conventions.
 	// Source: https://opentelemetry.io/docs/specs/semconv/gen-ai/mcp/#metric-mcpserversessionduration

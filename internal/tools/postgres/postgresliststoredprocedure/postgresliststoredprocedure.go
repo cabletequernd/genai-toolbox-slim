@@ -22,8 +22,9 @@ import (
 	yaml "github.com/goccy/go-yaml"
 	"github.com/googleapis/genai-toolbox/internal/embeddingmodels"
 	"github.com/googleapis/genai-toolbox/internal/sources"
-	"github.com/googleapis/genai-toolbox/internal/sources/alloydbpg"
-	"github.com/googleapis/genai-toolbox/internal/sources/cloudsqlpg"
+	// SLIM: GCP source imports commented out - they drag in Cloud SQL connector SDK
+	// "github.com/googleapis/genai-toolbox/internal/sources/alloydbpg"
+	// "github.com/googleapis/genai-toolbox/internal/sources/cloudsqlpg"
 	"github.com/googleapis/genai-toolbox/internal/sources/postgres"
 	"github.com/googleapis/genai-toolbox/internal/tools"
 	"github.com/googleapis/genai-toolbox/internal/util"
@@ -73,11 +74,12 @@ type compatibleSource interface {
 }
 
 // validate compatible sources are still compatible
-var _ compatibleSource = &alloydbpg.Source{}
-var _ compatibleSource = &cloudsqlpg.Source{}
+// SLIM: alloydbpg and cloudsqlpg checks commented out
+// var _ compatibleSource = &alloydbpg.Source{}
+// var _ compatibleSource = &cloudsqlpg.Source{}
 var _ compatibleSource = &postgres.Source{}
 
-var compatibleSources = [...]string{alloydbpg.SourceType, cloudsqlpg.SourceType, postgres.SourceType}
+var compatibleSources = [...]string{"alloydb-pg", "cloud-sql-pg", postgres.SourceType}
 
 type Config struct {
 	Name         string   `yaml:"name" validate:"required"`

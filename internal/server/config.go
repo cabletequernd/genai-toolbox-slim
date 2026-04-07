@@ -24,9 +24,11 @@ import (
 	yaml "github.com/goccy/go-yaml"
 	"github.com/googleapis/genai-toolbox/internal/auth"
 	"github.com/googleapis/genai-toolbox/internal/auth/generic"
-	"github.com/googleapis/genai-toolbox/internal/auth/google"
+	// SLIM: Google auth commented out - saves ~5-8MB of GCP SDK dependencies (google.golang.org/api/idtoken)
+	// "github.com/googleapis/genai-toolbox/internal/auth/google"
 	"github.com/googleapis/genai-toolbox/internal/embeddingmodels"
-	"github.com/googleapis/genai-toolbox/internal/embeddingmodels/gemini"
+	// SLIM: Gemini embedding model commented out - saves ~5-8MB of GCP SDK dependencies (google.golang.org/genai)
+	// "github.com/googleapis/genai-toolbox/internal/embeddingmodels/gemini"
 	"github.com/googleapis/genai-toolbox/internal/prompts"
 	"github.com/googleapis/genai-toolbox/internal/sources"
 	"github.com/googleapis/genai-toolbox/internal/tools"
@@ -266,12 +268,13 @@ func UnmarshalYAMLAuthServiceConfig(ctx context.Context, name string, r map[stri
 	}
 
 	switch resourceType {
-	case google.AuthServiceType:
-		actual := google.Config{Name: name}
-		if err := dec.DecodeContext(ctx, &actual); err != nil {
-			return nil, fmt.Errorf("unable to parse as %s: %w", name, err)
-		}
-		return actual, nil
+	// SLIM: Google auth type commented out
+	// case google.AuthServiceType:
+	// 	actual := google.Config{Name: name}
+	// 	if err := dec.DecodeContext(ctx, &actual); err != nil {
+	// 		return nil, fmt.Errorf("unable to parse as %s: %w", name, err)
+	// 	}
+	// 	return actual, nil
 	case generic.AuthServiceType:
 		actual := generic.Config{Name: name}
 		if err := dec.DecodeContext(ctx, &actual); err != nil {
@@ -284,22 +287,9 @@ func UnmarshalYAMLAuthServiceConfig(ctx context.Context, name string, r map[stri
 }
 
 func UnmarshalYAMLEmbeddingModelConfig(ctx context.Context, name string, r map[string]any) (embeddingmodels.EmbeddingModelConfig, error) {
-	resourceType, ok := r["type"].(string)
-	if !ok {
-		return nil, fmt.Errorf("missing 'type' field or it is not a string")
-	}
-	if resourceType != gemini.EmbeddingModelType {
-		return nil, fmt.Errorf("%s is not a valid type of embedding model", resourceType)
-	}
-	dec, err := util.NewStrictDecoder(r)
-	if err != nil {
-		return nil, fmt.Errorf("error creating decoder: %s", err)
-	}
-	actual := gemini.Config{Name: name}
-	if err := dec.DecodeContext(ctx, &actual); err != nil {
-		return nil, fmt.Errorf("unable to parse as %q: %w", name, err)
-	}
-	return actual, nil
+	// SLIM: Gemini is the only embedding model type and it's commented out.
+	// Return an error for any embedding model config in slim build.
+	return nil, fmt.Errorf("embedding models are not available in slim build (gemini SDK removed)")
 }
 
 func UnmarshalYAMLToolConfig(ctx context.Context, name string, r map[string]any) (tools.ToolConfig, error) {

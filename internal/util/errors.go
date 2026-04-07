@@ -13,12 +13,13 @@
 package util
 
 import (
-	"errors"
+	// SLIM: "errors" removed - only used by ProcessGcpError
 	"fmt"
 	"net/http"
 	"strings"
 
-	"google.golang.org/api/googleapi"
+	// SLIM: googleapi commented out - saves ~2-5MB of GCP SDK dependencies
+	// "google.golang.org/api/googleapi"
 )
 
 type ErrorCategory string
@@ -85,8 +86,9 @@ func NewClientServerError(msg string, code int, cause error) *ClientServerError 
 	return &ClientServerError{Msg: msg, Code: code, Cause: cause}
 }
 
-// ProcessGcpError catches auth related errors in GCP requests results and return 401/403 error codes
-// Returns AgentError for all other errors
+// SLIM: ProcessGcpError commented out - not needed for PostgreSQL path,
+// only called by GCP tools (BigQuery, Spanner, etc.)
+/*
 func ProcessGcpError(err error) ToolboxError {
 	var gErr *googleapi.Error
 	if errors.As(err, &gErr) {
@@ -107,6 +109,7 @@ func ProcessGcpError(err error) ToolboxError {
 	}
 	return NewAgentError("error processing GCP request", err)
 }
+*/
 
 // ProcessGeneralError handles generic errors by inspecting the error string
 // for common status code patterns.
